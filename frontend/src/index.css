@@ -1,0 +1,265 @@
+/* ============================================
+   SKYCOMMAND - Tactical Design System
+   Network Centric Warfare UI/UX
+   ============================================ */
+
+/* Google Fonts - Roboto Mono for numerical data */
+@import url('https://fonts.googleapis.com/css2?family=Roboto+Mono:wght@400;500;700&family=Inter:wght@400;500;600;700&display=swap');
+
+/* ============================================
+   CSS Variables - Tactical Color System
+   ============================================ */
+:root {
+  /* Background Colors - Never pure black */
+  --bg-primary: #0D1117;
+  --bg-secondary: #161B22;
+  --bg-tertiary: #1F2933;
+  --bg-panel: rgba(22, 27, 34, 0.95);
+  
+  /* Text Colors - Never pure white */
+  --text-primary: #E6EDF3;
+  --text-secondary: #8B949E;
+  --text-muted: #6E7681;
+  
+  /* Status Colors - Signal, not decoration */
+  --status-ok: #00C853;
+  --status-warning: #FFD600;
+  --status-critical: #D50000;
+  
+  /* HUD Colors - Military aesthetic */
+  --hud-green: #00FF41;
+  --hud-blue: #00D4FF;
+  --hud-amber: #FFA500;
+  
+  /* Accent Colors */
+  --accent-primary: #10B981;
+  --accent-secondary: #3B82F6;
+  
+  /* Border Colors */
+  --border-primary: #30363D;
+  --border-glow: rgba(0, 255, 65, 0.3);
+}
+
+/* ============================================
+   Base Styles
+   ============================================ */
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  background-color: var(--bg-primary);
+  color: var(--text-primary);
+}
+
+/* Monospaced font for numerical data - prevents jitter */
+.mono, .telemetry-value, [data-mono] {
+  font-family: 'Roboto Mono', 'Courier New', monospace;
+  font-variant-numeric: tabular-nums;
+}
+
+code {
+  font-family: 'Roboto Mono', source-code-pro, Menlo, Monaco, Consolas, monospace;
+}
+
+/* ============================================
+   Leaflet Map Customization
+   ============================================ */
+.leaflet-container {
+  background: var(--bg-primary);
+  height: 100vh;
+  width: 100vw;
+}
+
+.uav-icon {
+  background: transparent !important;
+  border: none !important;
+  transition: transform 0.3s ease;
+}
+
+.target-icon {
+  background: transparent !important;
+  border: none !important;
+}
+
+/* ============================================
+   Animations
+   ============================================ */
+@keyframes pulse {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.5; }
+}
+
+@keyframes glow {
+  0%, 100% { 
+    box-shadow: 0 0 5px var(--hud-green), 0 0 10px var(--hud-green);
+  }
+  50% { 
+    box-shadow: 0 0 10px var(--hud-green), 0 0 20px var(--hud-green), 0 0 30px var(--hud-green);
+  }
+}
+
+@keyframes criticalPulse {
+  0%, 100% { 
+    background-color: rgba(213, 0, 0, 0.1);
+    border-color: var(--status-critical);
+  }
+  50% { 
+    background-color: rgba(213, 0, 0, 0.3);
+    border-color: #FF4444;
+  }
+}
+
+@keyframes scanline {
+  0% { transform: translateY(-100%); }
+  100% { transform: translateY(100vh); }
+}
+
+@keyframes blink {
+  0%, 50% { opacity: 1; }
+  51%, 100% { opacity: 0; }
+}
+
+.animate-pulse {
+  animation: pulse 2s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+}
+
+.animate-glow {
+  animation: glow 2s ease-in-out infinite;
+}
+
+.animate-critical {
+  animation: criticalPulse 1s ease-in-out infinite;
+}
+
+.animate-blink {
+  animation: blink 1s step-end infinite;
+}
+
+/* ============================================
+   HUD Elements
+   ============================================ */
+.hud-text {
+  font-family: 'Roboto Mono', monospace;
+  color: var(--hud-green);
+  text-shadow: 0 0 10px var(--hud-green);
+  letter-spacing: 0.5px;
+}
+
+.hud-border {
+  border: 1px solid var(--hud-green);
+  box-shadow: 0 0 5px var(--hud-green), inset 0 0 5px rgba(0, 255, 65, 0.1);
+}
+
+/* ============================================
+   Status Indicators
+   ============================================ */
+.status-ok { color: var(--status-ok); }
+.status-warning { color: var(--status-warning); }
+.status-critical { color: var(--status-critical); }
+
+.status-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  display: inline-block;
+}
+
+.status-dot.ok { background-color: var(--status-ok); }
+.status-dot.warning { background-color: var(--status-warning); }
+.status-dot.critical { 
+  background-color: var(--status-critical);
+  animation: pulse 1s infinite;
+}
+
+/* ============================================
+   Panel Styles
+   ============================================ */
+.tactical-panel {
+  background: var(--bg-panel);
+  border: 1px solid var(--border-primary);
+  border-radius: 8px;
+  backdrop-filter: blur(10px);
+}
+
+.tactical-panel-glow {
+  background: var(--bg-panel);
+  border: 1px solid var(--hud-green);
+  border-radius: 8px;
+  box-shadow: 0 0 10px rgba(0, 255, 65, 0.2);
+}
+
+/* ============================================
+   Link Lost Overlay
+   ============================================ */
+.link-lost-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: rgba(213, 0, 0, 0.15);
+  border: 4px solid var(--status-critical);
+  z-index: 9999;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  animation: criticalPulse 1s infinite;
+}
+
+.link-lost-text {
+  font-family: 'Roboto Mono', monospace;
+  font-size: 48px;
+  font-weight: bold;
+  color: var(--status-critical);
+  text-shadow: 0 0 20px var(--status-critical);
+  animation: blink 1s infinite;
+}
+
+/* ============================================
+   Event Log Styles
+   ============================================ */
+.event-log {
+  font-family: 'Roboto Mono', monospace;
+  font-size: 11px;
+  line-height: 1.6;
+  color: var(--text-secondary);
+}
+
+.event-log-entry {
+  padding: 2px 0;
+  border-bottom: 1px solid var(--border-primary);
+}
+
+.event-log-time {
+  color: var(--text-muted);
+}
+
+.event-log-message.info { color: var(--hud-green); }
+.event-log-message.warning { color: var(--status-warning); }
+.event-log-message.critical { color: var(--status-critical); }
+
+/* ============================================
+   Scrollbar Customization
+   ============================================ */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--bg-secondary);
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--border-primary);
+  border-radius: 3px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--text-muted);
+}
